@@ -1,3 +1,5 @@
+from inventory import Inventory
+
 class Blacksmith:
 
     def __init__(self, name):

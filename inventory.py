@@ -1,3 +1,5 @@
+from weapon import Weapon
+
 class Inventory:
 
     def __init__(self):
@@ -59,4 +61,18 @@ class Inventory:
         if self._materials[material] == 0:
             del self._materials[material]
 
+        return True
+
+    def add_weapon(self, weapon):
+        if not isinstance(weapon, Weapon):
+            raise TypeError("Item must be a Weapon object.")
+        self._weapons.append(weapon)
+
+    def has_weapon(self, weapon):
+        return weapon in self._weapons
+
+    def remove_weapon(self, weapon):
+        if not self.has_weapon(weapon):
+            return False
+        self._weapons.remove(weapon)
         return True
