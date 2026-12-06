@@ -1,0 +1,60 @@
+from weapon import Weapon
+
+class Recipe:
+    def __init__(
+            self,
+            name,
+            weapon_type,
+            material,
+            base_value,
+            required_materials,
+            required_level=1
+    ):
+        self._name = name
+        self._weapon_type = weapon_type
+        self._material = material
+        self._base_value = base_value
+        self._required_materials = required_materials.copy()
+        self._required_level = required_level
+
+    def __str__(self):
+        output = f"{self._name} Recipe\n"
+        output += f"Required Level: {self._required_level}\n"
+        output += "Required Materials:\n"
+
+        for material, quantity in self._required_materials.items():
+            output += f"  {material}: {quantity}\n"
+
+        return output.rstrip()
+
+    @property
+    def name(self):
+        return self._name
+
+    @property
+    def weapon_type(self):
+        return self._weapon_type
+
+    @property
+    def material(self):
+        return self._material
+
+    @property
+    def base_value(self):
+        return self._base_value
+
+    @property
+    def required_materials(self):
+        return self._required_materials.copy()
+
+    @property
+    def required_level(self):
+        return self._required_level
+
+    def create_weapon(self):
+        return Weapon(
+            self._name,
+            self._weapon_type,
+            self._material,
+            self._base_value
+        )
