@@ -19,6 +19,102 @@ def display_menu(player):
 
     print("=" * 40)
 
+def visit_market(player, market):
+    while True:
+        print("f\n{' MARKET ':=^40}")
+        print(f"Available gold: {player.gold}\n")
+
+        prices = market.material_prices
+        materials = list(prices.keys())
+
+        for index, material in enumerate(materials, start=1):
+            price = prices[material]
+            print(f"{index}. {material:<15}{price:>5} gold")
+
+        print("\n0. Return to Main Menu")
+        print("=" * 40)
+
+        choice = input("Select a material: ").strip()
+
+        if choice == "0":
+            return
+
+        try:
+            index = int(choice) - 1
+
+            if not 0 <= index < len(materials):
+                print("Invalid material selection.")
+                continue
+
+            material = materials[index]
+
+            quantity = int(input("Enter quantity: "))
+
+            total_cost = prices[material] * quantity
+
+            if market.buy_material(player, material, quantity):
+                print(
+                    f"\nSuccessfully purchased {quantity} "
+                    f"{material} for {total_cost} gold."
+                )
+            else:
+                print("\nYou do not have enough gold.")
+
+        except ValueError as error:
+            print(f"\nInvalid input: {error}")
+
+        input("\nPress Enter to continue ")
+
+def forge_weapon_menu(player):
+    while True:
+        print(f"\n{' FORGE ':^40}")
+        print(f"Blacksmith Level: {player.level}\n")
+
+        recipes = list(RECIPES.values())
+
+        for index, recipe in enumerate(recipes, start=1):
+            if player.can_forge(recipe):
+                status = "Craftable"
+            else:
+                status = "Unavailable"
+
+            print(f"{index}. {recipe.name} [{status}]")
+            print(f"  Required Level: {recipe.required_level}")
+
+            for material, quantity in recipe.required_materials.items():
+                owned = player.inventory.get_material_quantity(material)
+                print(f"  {material}: {owned}/{quantity}")
+
+            print()
+
+        print("0. Return to Main Menu")
+        print("=" * 40)
+
+        choice = input("Select a recipe: ").strip()
+
+        if choice == "0":
+            return
+
+        try:
+            index = int(choice) - 1
+
+            if not 0 <= index < len(recipes):
+                print("Invalid recipe selection.")
+                continue
+
+            recipe = recipes[index]
+            weapon = player.forge_weapon(recipe)
+
+            if weapon is not None:
+                print(f"\nSuccessfully forged {weapon.name}!")
+            else:
+                print(f"\nYou do not meet the crafting requirements.")
+
+        except ValueError:
+            print("\nPlease enter a valid number.")
+
+        input("\nPress Enter to continue ")
+
 def main():
     print(f"{' WELCOME TO BLACKSMITH ':=^40}")
 
@@ -40,13 +136,13 @@ def main():
         elif choice == "2":
             print(player.inventory)
         elif choice == "3":
-            print(market)
+            visit_market(player, market)
         elif choice == "4":
             for recipe in RECIPES.values():
                 print(recipe)
                 print("-" * 40)
         elif choice == "5":
-            print("Forging menu coming soon. ")
+            forge_weapon_menu(player)
         elif choice == "6":
             print("Selling menu coming soon. ")
         elif choice == "0":
@@ -56,6 +152,7 @@ def main():
             print("Invalid option. Please try again.")
 
         input("\nPress Enter to continue")
+
 
 if __name__ == "__main__":
     main()
