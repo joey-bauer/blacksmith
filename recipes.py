@@ -17,14 +17,14 @@ RECIPES = {
     ),
     "Iron Axe": Recipe(
         name="Iron Axe",
-        weapon_type="Sword",
+        weapon_type="Axe",
         material="Iron",
         base_value=35,
         required_materials={"Iron": 3, "Wood": 2, "Coal": 2}
     ),
-    "Iron Warmhammer": Recipe(
+    "Iron Warhammer": Recipe(
         name="Iron Warhammer",
-        weapon_type="Axe",
+        weapon_type="Warhammer",
         material="Iron",
         base_value=55,
         required_materials={"Iron": 5, "Wood": 2, "Coal": 3}

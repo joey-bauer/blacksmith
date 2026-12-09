@@ -20,7 +20,7 @@ class Weapon:
 
     @property
     def weapon_type(self):
-        return self.weapon_type
+        return self._weapon_type
 
     @property
     def material(self):

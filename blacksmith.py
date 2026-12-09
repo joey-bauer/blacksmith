@@ -1,4 +1,5 @@
 from inventory import Inventory
+from recipe import Recipe  
 
 class Blacksmith:
 
@@ -44,7 +45,7 @@ class Blacksmith:
         return self._smithing_skill
 
     @property
-    def equipment_sill(self):
+    def equipment_skill(self):
         return self._equipment_skill
 
     @property
@@ -64,4 +65,21 @@ class Blacksmith:
         self._gold -= amount
         return True
     
-    
+    def can_forge(self, recipe):
+        if not isinstance(recipe, Recipe):
+            raise TypeError("Recipe must be a Recipe object.")
+        if self._level < recipe.required_level:
+            return False
+        for material, quantity in recipe.required_materials.items():
+            if not self._inventory.has_material(material, quantity):
+                return False
+        return True
+
+    def forge_weapon(self, recipe):
+        if not self.can_forge(recipe):
+            return None
+        for material, quantity in recipe.required_materials.items():
+            self._inventory.remove_material(material, quantity)
+        weapon = recipe.create_weapon()
+        self._inventory.add_weapon(weapon)
+        return weapon
