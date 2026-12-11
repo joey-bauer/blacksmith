@@ -1,11 +1,30 @@
 class Weapon:
 
-    def __init__(self, name, weapon_type, material, base_value):
+    QUALITY_MULTIPLIERS = {
+        "Poor": 0.5,
+        "Common": 1.0,
+        "Uncommon": 1.25,
+        "Rare": 1.5,
+        "Epic": 2.0,
+        "Legendary": 3.0
+    }
+
+    def __init__(
+            self,
+            name,
+            weapon_type,
+            material,
+            base_value,
+            quality="Common"
+    ):
+        if quality not in self.base_value.QUALITY_MULTIPLIERS:
+            raise ValueError("Invalid weapon quality.")
+
         self._name = name
         self._weapon_type = weapon_type
         self._material = material
         self._base_value = base_value
-        self._quality = "Common"
+        self._quality = quality
 
     def __str__(self):
         return (
@@ -36,4 +55,5 @@ class Weapon:
 
     @property
     def value(self):
-        return self._base_value
+        multiplier = self.QUALITY_MULTIPLIERS[self._quality]
+        return int(self._base_value * multiplier)

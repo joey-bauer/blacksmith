@@ -115,6 +115,50 @@ def forge_weapon_menu(player):
 
         input("\nPress Enter to continue ")
 
+def sell_weapon_menu(player, market):
+    while True:
+        print(f"\n{' SELL WEAPONS ':=^40}")
+        print(f"Available gold: {player.gold}\n")
+
+        weapons = player.inventory.weapons
+
+        if not weapons:
+            print("You have no weapons to sell.")
+            return
+
+        for index, weapon in enumerate(weapons, start=1):
+            print(f"{index}. {weapon}")
+
+        print("\n0. Return to Main Menu")
+        print("=" * 40)
+
+        choice = input("Select a weapon to sell: ").strip()
+
+        if choice == "0":
+            return
+
+        try:
+            index = int(choice) - 1
+
+            if not 0 <= index < len(weapons):
+                print("Invalid weapon selection.")
+                continue
+
+            weapon = weapons[index]
+
+            if market.sell_weapon(player, weapon):
+                print(
+                    f"\nSuccessfully sold {weapon.name} "
+                    f"for {weapon.value} gold."
+                )
+            else:
+                print("\nUnable to sell weapon.")
+
+        except ValueError:
+            print("\nPlease enter a valid number.")
+
+        input("\nPress Enter to continue ")
+
 def main():
     print(f"{' WELCOME TO BLACKSMITH ':=^40}")
 
@@ -144,7 +188,7 @@ def main():
         elif choice == "5":
             forge_weapon_menu(player)
         elif choice == "6":
-            print("Selling menu coming soon. ")
+            sell_weapon_menu(player, market)
         elif choice == "0":
             print(f"\nUntil next time, {player.name}!")
             break

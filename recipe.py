@@ -51,10 +51,11 @@ class Recipe:
     def required_level(self):
         return self._required_level
 
-    def create_weapon(self):
+    def create_weapon(self, quality="Common"):
         return Weapon(
             self._name,
             self._weapon_type,
             self._material,
-            self._base_value
+            self._base_value,
+            quality
         )

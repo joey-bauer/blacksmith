@@ -1,3 +1,5 @@
+import random
+
 from inventory import Inventory
 from recipe import Recipe  
 
@@ -74,6 +76,24 @@ class Blacksmith:
             if not self._inventory.has_material(material, quantity):
                 return False
         return True
+
+    def determine_weapon_quality(self):
+        qualities = [
+            "Poor",
+            "Common",
+            "Uncommon",
+            "Rare",
+            "Epic",
+            "Legendary"
+        ]
+
+        weights = [25,  50, 18, 5, 1.5, 0.5] 
+
+        return random.choices(
+            qualities,
+            weights=weights,
+            k=1
+        )[0]
 
     def forge_weapon(self, recipe):
         if not self.can_forge(recipe):
