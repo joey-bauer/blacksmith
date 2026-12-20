@@ -43,6 +43,10 @@ class Blacksmith:
         return self._experience
 
     @property
+    def experience_to_next_level(self):
+        return self._level * 100
+
+    @property
     def smithing_skill(self):
         return self._smithing_skill
 
@@ -66,6 +70,17 @@ class Blacksmith:
             return False
         self._gold -= amount
         return True
+
+    def gain_experience(self, amount):
+        if type(amount) is not int or amount <= 0:
+            raise ValueError("Experience must be a positive integer.")
+
+        self._experience += amount
+
+        while self._experience >= self.experience_to_next_level:
+            self._experience -= self.experience_to_next_level
+            self._level += 1
+            self._smithing_skill += 1
     
     def can_forge(self, recipe):
         if not isinstance(recipe, Recipe):
@@ -87,7 +102,16 @@ class Blacksmith:
             "Legendary"
         ]
 
-        weights = [25,  50, 18, 5, 1.5, 0.5] 
+        skill_bonus = min((self._smithing_skill - 1) * 2, 20)
+
+        weights = [
+            25 - skill_bonus,
+            50 - skill_bonus,
+            18 + skill_bonus,
+            5 + (skill_bonus * 0.7),
+            1.5 + (skill_bonus * 0.25),
+            0.5 + (skill_bonus * 0.05)
+        ]
 
         return random.choices(
             qualities,
@@ -98,8 +122,13 @@ class Blacksmith:
     def forge_weapon(self, recipe):
         if not self.can_forge(recipe):
             return None
+
+        quality = self.determine_weapon_quality()
+        weapon = recipe.create_weapon(quality)
+
         for material, quantity in recipe.required_materials.items():
-            self._inventory.remove_material(material, quantity)
-        weapon = recipe.create_weapon()
+            self.inventory.remove_material(material, quantity)
+
         self._inventory.add_weapon(weapon)
+
         return weapon

@@ -21,7 +21,7 @@ def display_menu(player):
 
 def visit_market(player, market):
     while True:
-        print("f\n{' MARKET ':=^40}")
+        print(f"\n{' MARKET ':=^40}")
         print(f"Available gold: {player.gold}\n")
 
         prices = market.material_prices
@@ -107,6 +107,8 @@ def forge_weapon_menu(player):
 
             if weapon is not None:
                 print(f"\nSuccessfully forged {weapon.name}!")
+                print(f"Quality: {weapon.quality}")
+                print(f"Value: {weapon.value} gold")
             else:
                 print(f"\nYou do not meet the crafting requirements.")
 

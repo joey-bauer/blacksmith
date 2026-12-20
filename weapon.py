@@ -17,7 +17,7 @@ class Weapon:
             base_value,
             quality="Common"
     ):
-        if quality not in self.base_value.QUALITY_MULTIPLIERS:
+        if quality not in self.QUALITY_MULTIPLIERS:
             raise ValueError("Invalid weapon quality.")
 
         self._name = name
