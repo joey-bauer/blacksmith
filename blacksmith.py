@@ -5,6 +5,15 @@ from recipe import Recipe
 
 class Blacksmith:
 
+    EXPERIENCE_MULTIPLIERS = {
+        "Poor": 0.75,
+        "Common": 1.0,
+        "Uncommon": 1.25,
+        "Rare": 1.5,
+        "Epic": 2.0,
+        "Legendary": 3.0
+    }
+
     def __init__(self, name):
         self._name = name
         self._gold = 100
@@ -15,12 +24,12 @@ class Blacksmith:
         self._inventory = Inventory()
 
     def __str__(self):
-        return (
+        return (  
             f"{' BLACKSMITH ':=^40}\n"
             f"Name:           {self._name}\n"
             f"Gold:           {self._gold}\n"
             f"Level:          {self._level}\n"
-            f"Experience:     {self._experience}\n"
+            f"Experience:     {self._experience}/{self.experience_to_next_level} XP\n"
             f"Smithing Skill: {self._smithing_skill}\n"
             f"Equipment Skill: {self._equipment_skill}\n"
             f"{'=' * 40}"
@@ -81,6 +90,12 @@ class Blacksmith:
             self._experience -= self.experience_to_next_level
             self._level += 1
             self._smithing_skill += 1
+
+    def calculate_experience(self, recipe, weapon):
+        base_experience = recipe.base_experiences
+        multiplier = self.EXPERIENCE_[weapon.quality]
+
+        return int(base_experience * multiplier)
     
     def can_forge(self, recipe):
         if not isinstance(recipe, Recipe):

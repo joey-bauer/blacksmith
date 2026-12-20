@@ -7,6 +7,8 @@ def display_menu(player):
     print(f"Name: {player.name}")
     print(f"Gold: {player.gold}")
     print(f"Level: {player.level}")
+    print(f"Experience: {player.experience}/{player.experience_to_next_level} XP")
+
     print("=" * 40)
 
     print("1. View Blacksmith")
@@ -103,12 +105,34 @@ def forge_weapon_menu(player):
                 continue
 
             recipe = recipes[index]
+            previous_level = player.level
             weapon = player.forge_weapon(recipe)
 
             if weapon is not None:
+                experience = player.calculate_experience(recipe, weapon)
+
                 print(f"\nSuccessfully forged {weapon.name}!")
                 print(f"Quality: {weapon.quality}")
                 print(f"Value: {weapon.value} gold")
+                print(f"Experience Gainded: +{experience} XP")
+
+                if player.level > previous_level:
+                    print(f"\n{' LEVEL UP! ':=^40}")
+                    print(f"Level: {previous_level} -> {player.level}")
+                    print(f"Smithing Skill: {player.smithing_skill}")
+                    print("=" * 40)
+
+                    new_recipes = [
+                        recipe for recipe in RECIPES.values()
+                        if previous_level < recipe.required_level <= player.level
+                    ]
+
+                    if new_recipes:
+                        print("\nNew Recipes Unlocked:")
+
+                        for new_recipe in new_recipes:
+                            print(f" - {new_recipe.name}")
+
             else:
                 print(f"\nYou do not meet the crafting requirements.")
 

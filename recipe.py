@@ -8,7 +8,8 @@ class Recipe:
             material,
             base_value,
             required_materials,
-            required_level=1
+            required_level=1,
+            experience_reward=10
     ):
         self._name = name
         self._weapon_type = weapon_type
@@ -16,6 +17,7 @@ class Recipe:
         self._base_value = base_value
         self._required_materials = required_materials.copy()
         self._required_level = required_level
+        self._experience_reward=10
 
     def __str__(self):
         output = f"{self._name} Recipe\n"
