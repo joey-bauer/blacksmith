@@ -92,8 +92,8 @@ class Blacksmith:
             self._smithing_skill += 1
 
     def calculate_experience(self, recipe, weapon):
-        base_experience = recipe.base_experiences
-        multiplier = self.EXPERIENCE_[weapon.quality]
+        base_experience = recipe.base_experience
+        multiplier = self.EXPERIENCE_MULTIPLIERS[weapon.quality]
 
         return int(base_experience * multiplier)
     
@@ -145,5 +145,8 @@ class Blacksmith:
             self.inventory.remove_material(material, quantity)
 
         self._inventory.add_weapon(weapon)
+
+        experience = self.calculate_experience(recipe, weapon)
+        self.gain_experience(experience)
 
         return weapon

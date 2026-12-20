@@ -6,7 +6,7 @@ RECIPES = {
         weapon_type="Dagger",
         material="Iron",
         base_value=15,
-        required_materials={"Iron": 1, "Wood": 2, "Coal": 1}
+        required_materials={"Iron": 1, "Wood": 2, "Coal": 1},
         required_level=1,
         base_experience=10
     ),
@@ -24,7 +24,7 @@ RECIPES = {
         weapon_type="Axe",
         material="Iron",
         base_value=35,
-        required_materials={"Iron": 3, "Wood": 2, "Coal": 2}
+        required_materials={"Iron": 3, "Wood": 2, "Coal": 2},
         required_level=3,
         base_experience=25
     ),
@@ -42,7 +42,7 @@ RECIPES = {
         weapon_type="Greatsword",
         material="Iron",
         base_value=70,
-        required_materials={"Iron": 6, "Wood": 2, "Coal": 4}
+        required_materials={"Iron": 6, "Wood": 2, "Coal": 4},
         required_level=5,
         base_experience=50
     )

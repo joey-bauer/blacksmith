@@ -9,7 +9,7 @@ class Recipe:
             base_value,
             required_materials,
             required_level=1,
-            experience_reward=10
+            base_experience=10
     ):
         self._name = name
         self._weapon_type = weapon_type
@@ -17,7 +17,7 @@ class Recipe:
         self._base_value = base_value
         self._required_materials = required_materials.copy()
         self._required_level = required_level
-        self._experience_reward=10
+        self._base_experience = base_experience
 
     def __str__(self):
         output = f"{self._name} Recipe\n"
@@ -51,7 +51,11 @@ class Recipe:
 
     @property
     def required_level(self):
-        return self._required_level
+        return self._required_level 
+
+    @property
+    def base_experience(self):
+        return self._base_experience
 
     def create_weapon(self, quality="Common"):
         return Weapon(

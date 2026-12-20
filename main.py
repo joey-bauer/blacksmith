@@ -114,7 +114,7 @@ def forge_weapon_menu(player):
                 print(f"\nSuccessfully forged {weapon.name}!")
                 print(f"Quality: {weapon.quality}")
                 print(f"Value: {weapon.value} gold")
-                print(f"Experience Gainded: +{experience} XP")
+                print(f"Experience Gained: +{experience} XP")
 
                 if player.level > previous_level:
                     print(f"\n{' LEVEL UP! ':=^40}")
