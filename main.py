@@ -17,6 +17,7 @@ def display_menu(player):
     print("4. View Recipes")
     print("5. Forge Weapon")
     print("6. Sell Weapon")
+    print("7. Upgrade Forge")
     print("\n0. Exit Game")
 
     print("=" * 40)
@@ -185,6 +186,38 @@ def sell_weapon_menu(player, market):
 
         input("\nPress Enter to continue ")
 
+def forge_upgrade_menu(player):
+    while True:
+        print("\n==== FORGE UPGRADES ====")
+        print(player.forge)
+        print(f"Available gold: {player.gold}")
+
+        cost = player.forge.upgrade_cost
+
+        if cost is None:
+            print("\nYour forge is fully upgraded!")
+            return
+
+        print(f"\nNext upgrade cost: {cost} gold")
+
+        print(f"\n1. Upgrade forge")
+        print("0. Return to main menu")
+
+        choice = input("\nEnter your choice: ")
+
+        if choice == "1":
+            if player.upgrade_forge():
+                print("\nForge successfully upgraded!")
+                print(f"New forge: {player.forge.name}")
+            else:
+                print("\nYou do not have enough gold.")
+
+        elif choice == "0":
+            return
+
+        else:
+            print("\nInvalid selection.")
+
 def main():
     print(f"{' WELCOME TO BLACKSMITH ':=^40}")
 
@@ -215,6 +248,8 @@ def main():
             forge_weapon_menu(player)
         elif choice == "6":
             sell_weapon_menu(player, market)
+        elif choice == "7":
+            forge_upgrade_menu(player)
         elif choice == "0":
             print(f"\nUntil next time, {player.name}!")
             break

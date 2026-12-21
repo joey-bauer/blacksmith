@@ -2,6 +2,7 @@ import random
 
 from inventory import Inventory
 from recipe import Recipe  
+from forge import Forge
 
 class Blacksmith:
 
@@ -20,8 +21,8 @@ class Blacksmith:
         self._level = 1
         self._experience = 0
         self._smithing_skill = 1
-        self._equipment_skill = 1
         self._inventory = Inventory()
+        self._forge = Forge()
 
     def __str__(self):
         return (  
@@ -31,7 +32,8 @@ class Blacksmith:
             f"Level:          {self._level}\n"
             f"Experience:     {self._experience}/{self.experience_to_next_level} XP\n"
             f"Smithing Skill: {self._smithing_skill}\n"
-            f"Equipment Skill: {self._equipment_skill}\n"
+            f"Equipment Skill:{self._equipment_skill}\n"
+            f"Forge:          {self._forge.name}\n"
             f"{'=' * 40}"
         )
 
@@ -61,11 +63,15 @@ class Blacksmith:
 
     @property
     def equipment_skill(self):
-        return self._equipment_skill
+        return self._forge.level
 
     @property
     def inventory(self):
         return self._inventory
+
+    @property
+    def forge(self):
+        return self._forge
 
     def earn_gold(self, amount):
         if amount <= 0:
@@ -118,6 +124,8 @@ class Blacksmith:
         ]
 
         skill_bonus = min((self._smithing_skill - 1) * 2, 20)
+        equipment_bonus = self._forge.quality_bonus
+        total_bonus = min(skill_bonus + equipment_bonus, 25)
 
         weights = [
             25 - skill_bonus,
@@ -150,3 +158,16 @@ class Blacksmith:
         self.gain_experience(experience)
 
         return weapon
+
+    def upgrade_forge(self):
+        cost = self._forge.upgrade_cost
+
+        if cost is None:
+            return False
+
+        if not self.spend_gold(cost):
+            return False
+
+        self._forge.upgrade()
+
+        return True
