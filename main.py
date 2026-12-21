@@ -156,13 +156,33 @@ def sell_weapon_menu(player, market):
         for index, weapon in enumerate(weapons, start=1):
             print(f"{index}. {weapon}")
 
+        total_value = sum(weapon.value for weapon in weapons) 
+
+        print(f"\nA. Sell all weapons ({total_value} gold)")
         print("\n0. Return to Main Menu")
         print("=" * 40)
 
-        choice = input("Select a weapon to sell: ").strip()
+        choice = input("Select a weapon to sell: ").strip().lower()
 
         if choice == "0":
             return
+
+        if choice == "a":
+            confirmation = input(
+                "Sell all weapons? (y/n): "
+            ).strip().lower()
+
+            if confirmation == "y":
+                weapon_count = len(weapons)
+                total_value = market.sell_all_weaponsZ(player)
+
+                print(
+                    f"\nSuccessfully sold {weapon_count} weapons "
+                    f"for {total_value} gold"
+                )
+
+            input("\nPress Enter to continue ")
+            continue
 
         try:
             index = int(choice) - 1

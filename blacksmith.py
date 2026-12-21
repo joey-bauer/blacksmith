@@ -32,7 +32,7 @@ class Blacksmith:
             f"Level:          {self._level}\n"
             f"Experience:     {self._experience}/{self.experience_to_next_level} XP\n"
             f"Smithing Skill: {self._smithing_skill}\n"
-            f"Equipment Skill:{self._equipment_skill}\n"
+            f"Equipment Skill:{self.equipment_skill}\n"
             f"Forge:          {self._forge.name}\n"
             f"{'=' * 40}"
         )
@@ -128,12 +128,12 @@ class Blacksmith:
         total_bonus = min(skill_bonus + equipment_bonus, 25)
 
         weights = [
-            25 - skill_bonus,
-            50 - skill_bonus,
-            18 + skill_bonus,
-            5 + (skill_bonus * 0.7),
-            1.5 + (skill_bonus * 0.25),
-            0.5 + (skill_bonus * 0.05)
+            25 - total_bonus,
+            50 - total_bonus,
+            18 + total_bonus,
+            5 + (total_bonus * 0.7),
+            1.5 + (total_bonus * 0.25),
+            0.5 + (total_bonus * 0.05)
         ]
 
         return random.choices(

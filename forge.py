@@ -28,7 +28,7 @@ class Forge:
 
     def __str__(self):
         return (
-            f"{' FORGE ':=^40}"
+            f"{' FORGE ':=^40}\n"
             f"Name: {self.name}\n"
             f"Level: {self.level}\n"
             f"Quality Bonus: {self.quality_bonus}\n"

@@ -45,5 +45,50 @@ RECIPES = {
         required_materials={"Iron": 6, "Wood": 2, "Coal": 4},
         required_level=5,
         base_experience=50
+    ),
+    "Steel Dagger": Recipe(
+        name="Steel Dagger",
+        weapon_type="Dagger",
+        material="Steel", 
+        base_value=25,
+        required_materials={"Steel": 1, "Wood": 3, "Coal": 2},
+        required_level=6,
+        base_experience=50
+    ),
+    "Steel Sword": Recipe(
+        name="Steel Sword",
+        weapon_type="Sword",
+        material="Steel",
+        base_value=55,
+        required_materials={"Steel": 3, "Wood": 4, "Coal": 3},
+        required_level=6,
+        base_experience=55
+    ),
+    "Steel Axe": Recipe(
+        name="Steel Axe",
+        weapon_type="Axe",
+        material="Steel",
+        base_value=65,
+        required_materials={"Steel": 3, "Wood": 6, "Coal": 3},
+        required_level=6,
+        base_experience=60
+    ),
+    "Steel Warhammer": Recipe(
+        name="Steel Warhammer",
+        weapon_type="Warhammer",
+        material="Steel",
+        base_value=70,
+        required_materials={"Steel": 4, "Wood": 6, "Coal": 3},
+        required_level=6,
+        base_experience=65
+    ),
+    "Steel Greatsword": Recipe(
+        name="Steel Greatsword",
+        weapon_type="Greatsword",
+        material="Steel",
+        base_value=75,
+        required_materials={"Steel": 6, "Wood": 8, "Coal": 5},
+        required_level=6,
+        base_experience=70
     )
 }

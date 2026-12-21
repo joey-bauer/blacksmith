@@ -7,7 +7,9 @@ class Market:
         self._material_prices = {
             "Iron": 4,
             "Wood": 2,
-            "Coal": 1
+            "Coal": 1,
+            "Steel": 8
+
         }
 
     def __str__(self):
@@ -58,3 +60,15 @@ class Market:
         player.earn_gold(sale_value)
 
         return True
+
+    def sell_all_weapons(self, player):
+        if not isinstance(player, Blacksmith):
+            raise TypeError("Player must be a blacksmith object.")
+
+        total_value = 0
+
+        for weapon in player.inventory.weapons:
+            if self.sell_weapon(player, weapon):
+                total_value += weapon.value
+
+        return total_value
