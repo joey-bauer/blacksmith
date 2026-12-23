@@ -1,16 +1,15 @@
 from blacksmith import Blacksmith
 from weapon import Weapon
+from materials import Material
 
 class Market:
 
     def __init__(self):
-        self._material_prices = {
-            "Iron": 4,
-            "Wood": 2,
-            "Coal": 1,
-            "Steel": 8
-
-        }
+        self._available_materials = [
+            name
+            for name, material in MATERIALS.items()
+            if material.rarity in ("Basic", "Common")
+        ]
 
     def __str__(self):
         output = f"{' MARKET ':=^40}\n"
@@ -23,7 +22,10 @@ class Market:
 
     @property
     def material_prices(self):
-        return self._material_prices.copy()
+        return {
+            name: MATERIALS[name].base_price
+            for name in self._available_materials
+        }
 
     def buy_material(self, player, material, quantity):
         if not isinstance(player, Blacksmith):

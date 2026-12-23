@@ -174,7 +174,7 @@ def sell_weapon_menu(player, market):
 
             if confirmation == "y":
                 weapon_count = len(weapons)
-                total_value = market.sell_all_weaponsZ(player)
+                total_value = market.sell_all_weapons(player)
 
                 print(
                     f"\nSuccessfully sold {weapon_count} weapons "

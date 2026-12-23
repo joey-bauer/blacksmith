@@ -61,7 +61,7 @@ RECIPES = {
         material="Steel",
         base_value=55,
         required_materials={"Steel": 3, "Wood": 4, "Coal": 3},
-        required_level=6,
+        required_level=7,
         base_experience=55
     ),
     "Steel Axe": Recipe(
@@ -70,7 +70,7 @@ RECIPES = {
         material="Steel",
         base_value=65,
         required_materials={"Steel": 3, "Wood": 6, "Coal": 3},
-        required_level=6,
+        required_level=8,
         base_experience=60
     ),
     "Steel Warhammer": Recipe(
@@ -79,7 +79,7 @@ RECIPES = {
         material="Steel",
         base_value=70,
         required_materials={"Steel": 4, "Wood": 6, "Coal": 3},
-        required_level=6,
+        required_level=8,
         base_experience=65
     ),
     "Steel Greatsword": Recipe(
@@ -88,7 +88,7 @@ RECIPES = {
         material="Steel",
         base_value=75,
         required_materials={"Steel": 6, "Wood": 8, "Coal": 5},
-        required_level=6,
+        required_level=10,
         base_experience=70
     )
 }
