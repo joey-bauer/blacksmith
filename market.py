@@ -1,6 +1,6 @@
 from blacksmith import Blacksmith
 from weapon import Weapon
-from materials import Material
+from materials import MATERIALS
 
 class Market:
 

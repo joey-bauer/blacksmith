@@ -154,7 +154,7 @@ MATERIALS = {
         name="Mithril",
         rarity="Mythic",
         base_price=150,
-        description="A brilliant metal prized for its strength, lightness, and versatility."
+        description="A brilliant metal prized for its strength, lightness, and versatility.",
         quality_bonus=18,
         minimum_quality="Rare"
     ),
@@ -163,7 +163,7 @@ MATERIALS = {
         name="Dragonsteel",
         rarity="Mythic",
         base_price=250,
-        description="An extraordinary metal imbued with the strength and essance of dragons."quality_bonus=,
+        description="An extraordinary metal imbued with the strength and essance of dragons.",
         quality_bonus=20,
         minimum_quality="Epic"
     ),
@@ -184,5 +184,5 @@ MATERIALS = {
         description="A celestial metal recovered from a fallen star.",
         quality_bonus=25,
         minimum_quality="Epic"
-    )
+    ),
 }

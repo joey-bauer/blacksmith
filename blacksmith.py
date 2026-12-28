@@ -3,6 +3,7 @@ import random
 from inventory import Inventory
 from recipe import Recipe  
 from forge import Forge
+from materials import MATERIALS
 
 class Blacksmith:
 
@@ -113,7 +114,7 @@ class Blacksmith:
                 return False
         return True
 
-    def determine_weapon_quality(self):
+    def determine_weapon_quality(self, recipe):
         qualities = [
             "Poor",
             "Common",
@@ -123,9 +124,12 @@ class Blacksmith:
             "Legendary"
         ]
 
+        material = MATERIALS[recipe.material]
+
         skill_bonus = min((self._smithing_skill - 1) * 2, 20)
         equipment_bonus = self._forge.quality_bonus
-        total_bonus = min(skill_bonus + equipment_bonus, 25)
+        material_bonus = material.quality_bonus
+        total_bonus = min(skill_bonus + equipment_bonus + material_bonus, 25)
 
         weights = [
             25 - total_bonus,
@@ -136,17 +140,22 @@ class Blacksmith:
             0.5 + (total_bonus * 0.05)
         ]
 
-        return random.choices(
+        quality = random.choices(
             qualities,
             weights=weights,
             k=1
         )[0]
 
+        if qualities.index(quality) < qualities.index(material.minimum_quality):
+            quality = material.minimum_quality
+
+        return quality
+
     def forge_weapon(self, recipe):
         if not self.can_forge(recipe):
             return None
 
-        quality = self.determine_weapon_quality()
+        quality = self.determine_weapon_quality(recipe)
         weapon = recipe.create_weapon(quality)
 
         for material, quantity in recipe.required_materials.items():

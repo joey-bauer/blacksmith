@@ -90,5 +90,77 @@ RECIPES = {
         required_materials={"Steel": 6, "Wood": 8, "Coal": 5},
         required_level=10,
         base_experience=70
+    ),
+    "Orcish Steel Shiv": Recipe(
+        name="Orcish Steel Shiv",
+        weapon_type="Dagger",
+        material="Orcish Steel",
+        base_value=50,
+        required_materials={"Orchish Steel": 2, "Leather": 1, "Coal": 2},
+        required_level=11,
+        base_experience=75
+    ),
+    "Orcish Steel Sword": Recipe(
+        name="Orcish Steel Sword",
+        weapon_type="Sword",
+        material="Orcish Steel",
+        base_value=90,
+        required_materials={"Orcish Steel": 4, "Hardwood": 2, "Leather": 1, "Coal": 3},
+        required_level=12,
+        base_experience=80
+    ),
+    "Orcish Steel Axe": Recipe(
+        name="Orcish Steel Axe",
+        weapon_type="Axe",
+        material="Orcish Steel",
+        base_value=100,
+        required_materials={"Orcish Steel": 4, "Hardwood": 3, "Coal": 4},
+        required_level=13,
+        base_experience=85
+    ),
+    "Orcish Steel Warhammer": Recipe(
+        name="Orcish Steel Warhammer",
+        weapon_type="Warhammer",
+        material="Orcish Steel",
+        base_value=130,
+        required_materials={"Orcish Steel": 6, "Hardwood": 3, "Coal": 5},
+        required_level=14,
+        base_experience=90
+    ),
+    "Silver Dagger": Recipe(
+        name="Silver Dagger",
+        weapon_type="Dagger",
+        material="Silver",
+        base_value=85,
+        required_materials={"Silver": 2, "Leather": 2, "Coal": 3},
+        required_level=15,
+        base_experience=95
+    ),
+    "Silver Sword": Recipe(
+        name="Silver Sword",
+        weapon_type="Sword",
+        material="Silver",
+        base_value=150,
+        required_materials={"Silver": 4, "Hardwood": 2, "Leather": 2, "Coal": 4},
+        required_level=16,
+        base_experience=105
+    ),
+    "Tempered Steel Sword": Recipe(
+        name="Tempered Steel Sword",
+        weapon_type="Sword",
+        material="Tempered Steel",
+        base_value=170,
+        required_materials={"Tempered Steel": 5, "Hardwood": 3, "Leather": 2, "Coal": 5},
+        required_level=17,
+        base_experience=115
+    ),
+    "Tempered Steel Greatsword": Recipe(
+        name="Tempered Steel Greatsword",
+        weapon_type="Greatsword",
+        material="Tempered Steel",
+        base_value=260,
+        required_materials={"Tempered Steel": 8, "Hardwood": 4, "Leather": 3, "Coal": 6},
+        required_level=18,
+        base_experience=130
     )
 }

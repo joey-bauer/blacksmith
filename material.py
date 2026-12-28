@@ -68,7 +68,7 @@ class Material:
 
     @property
     def quality_bonus(self):
-        return self.quality_bonus
+        return self._quality_bonus
 
     @property
     def minimum_quality(self):
