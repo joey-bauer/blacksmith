@@ -9,7 +9,8 @@ class Recipe:
             base_value,
             required_materials,
             required_level=1,
-            base_experience=10
+            base_experience=10,
+            required_forge_level=1
     ):
         self._name = name
         self._weapon_type = weapon_type
@@ -18,10 +19,12 @@ class Recipe:
         self._required_materials = required_materials.copy()
         self._required_level = required_level
         self._base_experience = base_experience
+        self._required_forge_level = required_forge_level
 
     def __str__(self):
         output = f"{self._name} Recipe\n"
         output += f"Required Level: {self._required_level}\n"
+        output += f"Required Forge Level: {self._required_forge_level}\n"
         output += "Required Materials:\n"
 
         for material, quantity in self._required_materials.items():
@@ -56,6 +59,10 @@ class Recipe:
     @property
     def base_experience(self):
         return self._base_experience
+
+    @property
+    def required_forge_level(self):
+        return self._required_forge_level
 
     def create_weapon(self, quality="Common"):
         return Weapon(

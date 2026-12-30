@@ -109,6 +109,8 @@ class Blacksmith:
             raise TypeError("Recipe must be a Recipe object.")
         if self._level < recipe.required_level:
             return False
+        if self._forge.level < recipe.required_forge_level:
+            return False
         for material, quantity in recipe.required_materials.items():
             if not self._inventory.has_material(material, quantity):
                 return False

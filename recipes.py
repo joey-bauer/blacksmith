@@ -53,7 +53,8 @@ RECIPES = {
         base_value=25,
         required_materials={"Steel": 1, "Wood": 3, "Coal": 2},
         required_level=6,
-        base_experience=50
+        base_experience=50,
+        required_forge_level=2
     ),
     "Steel Sword": Recipe(
         name="Steel Sword",
@@ -62,7 +63,8 @@ RECIPES = {
         base_value=55,
         required_materials={"Steel": 3, "Wood": 4, "Coal": 3},
         required_level=7,
-        base_experience=55
+        base_experience=55,
+        required_forge_level=2
     ),
     "Steel Axe": Recipe(
         name="Steel Axe",
@@ -71,7 +73,8 @@ RECIPES = {
         base_value=65,
         required_materials={"Steel": 3, "Wood": 6, "Coal": 3},
         required_level=8,
-        base_experience=60
+        base_experience=60,
+        required_forge_level=2
     ),
     "Steel Warhammer": Recipe(
         name="Steel Warhammer",
@@ -80,7 +83,8 @@ RECIPES = {
         base_value=70,
         required_materials={"Steel": 4, "Wood": 6, "Coal": 3},
         required_level=8,
-        base_experience=65
+        base_experience=65,
+        required_forge_level=2
     ),
     "Steel Greatsword": Recipe(
         name="Steel Greatsword",
@@ -89,16 +93,18 @@ RECIPES = {
         base_value=75,
         required_materials={"Steel": 6, "Wood": 8, "Coal": 5},
         required_level=10,
-        base_experience=70
+        base_experience=70,
+        required_forge_level=2
     ),
     "Orcish Steel Shiv": Recipe(
         name="Orcish Steel Shiv",
         weapon_type="Dagger",
         material="Orcish Steel",
         base_value=50,
-        required_materials={"Orchish Steel": 2, "Leather": 1, "Coal": 2},
+        required_materials={"Orcish Steel": 2, "Leather": 1, "Coal": 2},
         required_level=11,
-        base_experience=75
+        base_experience=75,
+        required_forge_level=2
     ),
     "Orcish Steel Sword": Recipe(
         name="Orcish Steel Sword",
@@ -107,7 +113,8 @@ RECIPES = {
         base_value=90,
         required_materials={"Orcish Steel": 4, "Hardwood": 2, "Leather": 1, "Coal": 3},
         required_level=12,
-        base_experience=80
+        base_experience=80,
+        required_forge_level=2
     ),
     "Orcish Steel Axe": Recipe(
         name="Orcish Steel Axe",
@@ -116,7 +123,8 @@ RECIPES = {
         base_value=100,
         required_materials={"Orcish Steel": 4, "Hardwood": 3, "Coal": 4},
         required_level=13,
-        base_experience=85
+        base_experience=85,
+        required_forge_level=2
     ),
     "Orcish Steel Warhammer": Recipe(
         name="Orcish Steel Warhammer",
@@ -125,7 +133,8 @@ RECIPES = {
         base_value=130,
         required_materials={"Orcish Steel": 6, "Hardwood": 3, "Coal": 5},
         required_level=14,
-        base_experience=90
+        base_experience=90,
+        required_forge_level=2
     ),
     "Silver Dagger": Recipe(
         name="Silver Dagger",
@@ -134,7 +143,8 @@ RECIPES = {
         base_value=85,
         required_materials={"Silver": 2, "Leather": 2, "Coal": 3},
         required_level=15,
-        base_experience=95
+        base_experience=95,
+        required_forge_level=3
     ),
     "Silver Sword": Recipe(
         name="Silver Sword",
@@ -143,7 +153,8 @@ RECIPES = {
         base_value=150,
         required_materials={"Silver": 4, "Hardwood": 2, "Leather": 2, "Coal": 4},
         required_level=16,
-        base_experience=105
+        base_experience=105,
+        required_forge_level=3
     ),
     "Tempered Steel Sword": Recipe(
         name="Tempered Steel Sword",
@@ -152,7 +163,8 @@ RECIPES = {
         base_value=170,
         required_materials={"Tempered Steel": 5, "Hardwood": 3, "Leather": 2, "Coal": 5},
         required_level=17,
-        base_experience=115
+        base_experience=115,
+        required_forge_level=3
     ),
     "Tempered Steel Greatsword": Recipe(
         name="Tempered Steel Greatsword",
@@ -161,6 +173,7 @@ RECIPES = {
         base_value=260,
         required_materials={"Tempered Steel": 8, "Hardwood": 4, "Leather": 3, "Coal": 6},
         required_level=18,
-        base_experience=130
+        base_experience=130,
+        required_forge_level=3
     )
 }

@@ -72,6 +72,7 @@ def forge_weapon_menu(player):
     while True:
         print(f"\n{' FORGE ':^40}")
         print(f"Blacksmith Level: {player.level}\n")
+        print(f"Forge Level: {player.forge.level}\n")
 
         recipes = list(RECIPES.values())
 
@@ -83,6 +84,7 @@ def forge_weapon_menu(player):
 
             print(f"{index}. {recipe.name} [{status}]")
             print(f"  Required Level: {recipe.required_level}")
+            print(f"  Required Level: {recipe.required_forge_level}")
 
             for material, quantity in recipe.required_materials.items():
                 owned = player.inventory.get_material_quantity(material)
@@ -129,7 +131,7 @@ def forge_weapon_menu(player):
                     ]
 
                     if new_recipes:
-                        print("\nNew Recipes Unlocked:")
+                        print("\nNew Recipe Level Requirements Met:")
 
                         for new_recipe in new_recipes:
                             print(f" - {new_recipe.name}")
