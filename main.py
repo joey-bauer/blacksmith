@@ -1,9 +1,13 @@
 from blacksmith import Blacksmith
 from market import Market
 from recipes import RECIPES
+from game_time import GameTime
 
 def display_menu(player):
     print(f"\n{' BLACKSMITH ':=^40}")
+    print(clock)
+    print("=" * 40)
+
     print(f"Name: {player.name}")
     print(f"Gold: {player.gold}")
     print(f"Level: {player.level}")
@@ -18,6 +22,7 @@ def display_menu(player):
     print("5. Forge Weapon")
     print("6. Sell Weapon")
     print("7. Upgrade Forge")
+    print("8. Sleep until Tomorrow")
     print("\n0. Exit Game")
 
     print("=" * 40)
@@ -250,9 +255,10 @@ def main():
 
     player = Blacksmith(name)
     market = Market()
+    clock = GameTime()
 
     while True:
-        display_menu(player)
+        display_menu(player, clock)
 
         choice = input("Select an option: ").strip()
 
@@ -272,6 +278,14 @@ def main():
             sell_weapon_menu(player, market)
         elif choice == "7":
             forge_upgrade_menu(player)
+        elif choice == "8":
+            confirmation = input("\nSleep until tomorrow? (y/n): ").strip().lower()
+            if confirmation in ["yes", "y"]:
+                clock.next_day()
+                print("\nA new day begins!")
+                print(clock)
+            else:
+                print(f"{player.name} decides to continue their day.")
         elif choice == "0":
             print(f"\nUntil next time, {player.name}!")
             break

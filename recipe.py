@@ -10,8 +10,12 @@ class Recipe:
             required_materials,
             required_level=1,
             base_experience=10,
-            required_forge_level=1
+            required_forge_level=1,
+            crafting_duration=30
     ):
+        if type(crafting_duration) is not int or crafting_duration <= 0:
+            raise ValueError("Crafting duration must be a positive integer.")
+        
         self._name = name
         self._weapon_type = weapon_type
         self._material = material
@@ -63,6 +67,10 @@ class Recipe:
     @property
     def required_forge_level(self):
         return self._required_forge_level
+
+    @property
+    def crafting_duration(self):
+        return self._crafting_duration
 
     def create_weapon(self, quality="Common"):
         return Weapon(
