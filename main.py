@@ -3,7 +3,7 @@ from market import Market
 from recipes import RECIPES
 from game_time import GameTime
 
-def display_menu(player):
+def display_menu(player, clock):
     print(f"\n{' BLACKSMITH ':=^40}")
     print(clock)
     print("=" * 40)
@@ -27,10 +27,14 @@ def display_menu(player):
 
     print("=" * 40)
 
-def visit_market(player, market):
+def visit_market(player, market, clock):
+    purchase_duration = 15
+
     while True:
         print(f"\n{' MARKET ':=^40}")
+        print(clock)
         print(f"Available gold: {player.gold}\n")
+        print(f"Purchase time: {purchase_duration} minutes\n")
 
         prices = market.material_prices
         materials = list(prices.keys())
@@ -55,16 +59,24 @@ def visit_market(player, market):
                 continue
 
             material = materials[index]
-
             quantity = int(input("Enter quantity: "))
-
             total_cost = prices[material] * quantity
 
+            if not clock.can_advance(purchase_duration):
+                print("\nNot enough time remaining today.")
+                continue
+
             if market.buy_material(player, material, quantity):
+                clock.advance_time(purchase_duration)
+
                 print(
                     f"\nSuccessfully purchased {quantity} "
                     f"{material} for {total_cost} gold."
                 )
+
+                print(f"Time elapsed: {purchase_duration} minutes")
+                print(clock)
+
             else:
                 print("\nYou do not have enough gold.")
 
@@ -73,7 +85,9 @@ def visit_market(player, market):
 
         input("\nPress Enter to continue ")
 
-def forge_weapon_menu(player):
+def forge_weapon_menu(player, clock):
+    print(clock)
+
     while True:
         print(f"\n{' FORGE ':^40}")
         print(f"Blacksmith Level: {player.level}\n")
@@ -82,14 +96,17 @@ def forge_weapon_menu(player):
         recipes = list(RECIPES.values())
 
         for index, recipe in enumerate(recipes, start=1):
-            if player.can_forge(recipe):
-                status = "Craftable"
-            else:
+            if not player.can_forge(recipe):
                 status = "Unavailable"
+            elif not clock.can_advance(recipe.crafting_duration):
+                status = "Not Enough Time"
+            else:
+                status = "Craftable"
 
             print(f"{index}. {recipe.name} [{status}]")
             print(f"  Required Level: {recipe.required_level}")
-            print(f"  Required Level: {recipe.required_forge_level}")
+            print(f"  Required Forge Level: {recipe.required_forge_level}")
+            print(f"  Crafting Time: {recipe.crafting_duration} minutes")
 
             for material, quantity in recipe.required_materials.items():
                 owned = player.inventory.get_material_quantity(material)
@@ -113,16 +130,26 @@ def forge_weapon_menu(player):
                 continue
 
             recipe = recipes[index]
+
+            if not clock.can_advance(recipe.crafting_duration):
+                print("\nNot enough time remaining today.")
+                input("\nPress Enter to continue ")
+                continue
+
             previous_level = player.level
             weapon = player.forge_weapon(recipe)
 
             if weapon is not None:
+                clock.advance_time(recipe.crafting_duration)
+
                 experience = player.calculate_experience(recipe, weapon)
 
                 print(f"\nSuccessfully forged {weapon.name}!")
                 print(f"Quality: {weapon.quality}")
                 print(f"Value: {weapon.value} gold")
                 print(f"Experience Gained: +{experience} XP")
+                print(f"Time Elapsed: {recipe.crafting_duration} minutes")
+                print(clock)
 
                 if player.level > previous_level:
                     print(f"\n{' LEVEL UP! ':=^40}")
@@ -149,10 +176,14 @@ def forge_weapon_menu(player):
 
         input("\nPress Enter to continue ")
 
-def sell_weapon_menu(player, market):
+def sell_weapon_menu(player, market, clock):
+    sale_duration = 15
+
     while True:
         print(f"\n{' SELL WEAPONS ':=^40}")
+        print(clock)
         print(f"Available gold: {player.gold}\n")
+        print(f"Sale time: {sale_duration} minutes\n")
 
         weapons = player.inventory.weapons
 
@@ -180,13 +211,25 @@ def sell_weapon_menu(player, market):
             ).strip().lower()
 
             if confirmation == "y":
+
+                if not clock.can_advance(sale_duration):
+                    print("\nNot enough time remaining today.")
+                    input("\nPress Enter to continue")
+                    continue
+
                 weapon_count = len(weapons)
                 total_value = market.sell_all_weapons(player)
+
+                if total_value > 0:
+                    clock.advance_time(sale_duration)
 
                 print(
                     f"\nSuccessfully sold {weapon_count} weapons "
                     f"for {total_value} gold"
                 )
+
+                print(f"Time elapsed: {sale_duration} minutes")
+                print(clock)
 
             input("\nPress Enter to continue ")
             continue
@@ -200,11 +243,22 @@ def sell_weapon_menu(player, market):
 
             weapon = weapons[index]
 
+            if not clock.can_advance(sale_duration):
+                print("\nNot enough time remaining today.")
+                input("\nPress enter to continue ")
+                continue
+
             if market.sell_weapon(player, weapon):
+                clock.advance_time(sale_duration)
+
                 print(
                     f"\nSuccessfully sold {weapon.name} "
-                    f"for {weapon.value} gold."
+                    f"for {weapon.name} gold."
                 )
+
+                print(f"Time elapsed: {sale_duration} minutes")
+                print(clock)
+
             else:
                 print("\nUnable to sell weapon.")
 
@@ -213,11 +267,15 @@ def sell_weapon_menu(player, market):
 
         input("\nPress Enter to continue ")
 
-def forge_upgrade_menu(player):
+def forge_upgrade_menu(player, clock):
+    upgrade_duration = 120
+
     while True:
         print("\n==== FORGE UPGRADES ====")
+        print(clock)
         print(player.forge)
         print(f"Available gold: {player.gold}")
+        print(f"Upgrade Time: {upgrade_duration} minutes")
 
         cost = player.forge.upgrade_cost
 
@@ -233,9 +291,18 @@ def forge_upgrade_menu(player):
         choice = input("\nEnter your choice: ")
 
         if choice == "1":
+            if not clock.can_advance(upgrade_duration):
+                print("\nNot enough time remaining today.")
+                continue
+
             if player.upgrade_forge():
+                clock.advance_time(upgrade_duration)
+
                 print("\nForge successfully upgraded!")
                 print(f"New forge: {player.forge.name}")
+                print(f"Time elapsed: {upgrade_duration} minutes")
+                print(clock)
+
             else:
                 print("\nYou do not have enough gold.")
 
@@ -267,17 +334,17 @@ def main():
         elif choice == "2":
             print(player.inventory)
         elif choice == "3":
-            visit_market(player, market)
+            visit_market(player, market, clock)
         elif choice == "4":
             for recipe in RECIPES.values():
                 print(recipe)
                 print("-" * 40)
         elif choice == "5":
-            forge_weapon_menu(player)
+            forge_weapon_menu(player, clock)
         elif choice == "6":
-            sell_weapon_menu(player, market)
+            sell_weapon_menu(player, market, clock)
         elif choice == "7":
-            forge_upgrade_menu(player)
+            forge_upgrade_menu(player, clock)
         elif choice == "8":
             confirmation = input("\nSleep until tomorrow? (y/n): ").strip().lower()
             if confirmation in ["yes", "y"]:

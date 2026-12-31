@@ -24,11 +24,13 @@ class Recipe:
         self._required_level = required_level
         self._base_experience = base_experience
         self._required_forge_level = required_forge_level
+        self._crafting_duration = crafting_duration
 
     def __str__(self):
         output = f"{self._name} Recipe\n"
         output += f"Required Level: {self._required_level}\n"
         output += f"Required Forge Level: {self._required_forge_level}\n"
+        output += f"Crafting Time: {self._crafting_duration} minutes\n"
         output += "Required Materials:\n"
 
         for material, quantity in self._required_materials.items():

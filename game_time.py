@@ -53,5 +53,5 @@ class GameTime:
         return True
 
     def next_day(self):
-        self._day + 1
+        self._day += 1
         self._minutes = self.START_HOUR * self.MINUTES_PER_HOUR
